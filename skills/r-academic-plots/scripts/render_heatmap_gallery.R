@@ -1,6 +1,7 @@
 args <- commandArgs(trailingOnly = TRUE)
 script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
 script_dir <- dirname(normalizePath(script_file, winslash = "/", mustWork = TRUE))
+skill_dir <- normalizePath(file.path(script_dir, ".."), winslash = "/", mustWork = TRUE)
 source(file.path(script_dir, "academic_plot_helpers.R"), encoding = "UTF-8")
 
 named_value <- function(prefix) {
@@ -12,7 +13,15 @@ positional <- args[!grepl("^--(input|output)=", args)]
 input_file <- named_value("--input")
 output_dir <- named_value("--output")
 if (is.null(input_file)) {
-  input_file <- if (length(positional) >= 1) positional[[1]] else "D:/R语言/R-learning/R语言学术图表绘制：用ggplot2绘制顶级期刊图表/配套资源/Chapter_9/9.40_41_43/heatmap_1.tsv"
+  if (length(positional) >= 1) {
+    input_file <- positional[[1]]
+  } else {
+    input_file <- file.path(skill_dir, "examples", "heatmap_demo.tsv")
+    cat("No input path given. Using bundled synthetic example examples/heatmap_demo.tsv. This is illustrative skill data, not private book data.\n")
+  }
+}
+if (!nzchar(input_file) || !file.exists(input_file)) {
+  stop("Heatmap input TSV not found. Pass --input=PATH. A synthetic example is shipped at examples/heatmap_demo.tsv.", call. = FALSE)
 }
 if (is.null(output_dir)) {
   output_dir <- if (length(positional) >= 2) positional[[2]] else file.path(getwd(), "heatmap-candidates")
@@ -79,13 +88,13 @@ for (name in names(presets)) {
     list(
       title = "Relative expression profile",
       subtitle = sprintf("%d samples x %d features | Shifted column-wise z-score", nrow(wide), length(numeric_columns)),
-      caption = "Darker green indicates a larger relative value."
+      caption = "Darker green shows a larger relative value."
     )
   } else {
     list(
       title = "Standardized expression profile",
       subtitle = sprintf("%d samples x %d features | Column-wise z-score", nrow(wide), length(numeric_columns)),
-      caption = "Color indicates the standardized value within each feature."
+      caption = "Color shows the standardized value within each feature."
     )
   }
   annotated_plot <- add_figure_context(

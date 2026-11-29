@@ -2,10 +2,12 @@
 
 ## Source roots
 
-- Journal-style library: `D:/R语言/R-learning/R语言学术图表绘制：用ggplot2绘制顶级期刊图表/配套资源`
-- General scientific plotting library: `D:/R语言/R-learning/R语言科研绘图与学术图表绘制从入门到精通配套资源/code/code`
+Private book libraries are optional local references. They are not part of this skill. Do not redistribute the source trees or reproduce book prose.
 
-These are private local references. Read only the examples needed for the current figure. Do not redistribute the source tree or reproduce book prose.
+- `journal`: journal-style ggplot2 examples
+- `general`: general scientific plotting examples
+
+Paths in the routing table are relative to the matching root. Configure roots as described in `SKILL.md`. If a root is not configured, or the directory is not present, skip those examples. The figure still comes from `scripts/academic_plot_helpers.R` and `references/style-guide.md`. Read only the examples needed for the current figure, and only when that root exists.
 
 ## Routing table
 
@@ -30,5 +32,5 @@ These are private local references. Read only the examples needed for the curren
 
 ## Search hints
 
-Search `references/source-index.csv` by family, filename, package, geom, palette, or theme. Rebuild it with `scripts/build_source_index.R` if either source root changes.
+Search `references/source-index.csv` by family, filename, package, geom, palette, or theme. The `file` column is relative to `source_set`, not a drive-letter path. `scripts/find_plot_examples.R` resolves a relative path only when that root exists. Rebuild with `scripts/build_source_index.R` after a configured library changes. The script skips missing roots and leaves `source-index.csv` in place when every root is missing.
 

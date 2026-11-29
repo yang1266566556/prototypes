@@ -1,0 +1,9 @@
+{
+  "optional": true,
+  "purpose": "Blank template. Copy this file to an uncommitted config/roots.local.json, or to ~/.config/r-academic-plots/roots.json (on Windows, %APPDATA%/r-academic-plots/roots.json), and fill your own values there. Do not commit that copy. Leave roots empty when you have no private book libraries. Empty book paths are the normal case; figures still come from scripts/academic_plot_helpers.R and references/style-guide.md. This template is not read as a live configuration.",
+  "rscript": "",
+  "roots": {
+    "journal": "",
+    "general": ""
+  }
+}
