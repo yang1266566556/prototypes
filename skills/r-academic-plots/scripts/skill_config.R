@@ -1,6 +1,6 @@
-# Resolve optional private-library roots. Paths come from the environment,
-# an uncommitted local config, or config/roots.example.json when that
-# directory exists. This file does not embed machine-specific paths.
+# Resolve optional private-library roots from the environment or an
+# uncommitted local config. config/roots.example.json is a blank template
+# and is not read. Empty book paths are the normal case.
 
 academic_plots_skill_dir <- function() {
   file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
@@ -115,12 +115,12 @@ academic_plots_normalize_dir <- function(path) {
 
 academic_plots_resolve_roots <- function(skill_dir) {
   user_cfg <- academic_plots_read_config(academic_plots_user_config_path(skill_dir))
-  example_cfg <- academic_plots_read_config(file.path(skill_dir, "config", "roots.example.json"))
   env_names <- c(journal = "R_ACADEMIC_PLOTS_JOURNAL", general = "R_ACADEMIC_PLOTS_GENERAL")
 
   lapply(names(env_names), function(name) {
     env_val <- Sys.getenv(env_names[[name]], unset = NA_character_)
     if (!is.na(env_val)) {
+      env_val <- trimws(env_val)
       if (nzchar(env_val) && dir.exists(env_val)) {
         return(list(name = name, path = academic_plots_normalize_dir(env_val), status = "env"))
       }
@@ -128,24 +128,23 @@ academic_plots_resolve_roots <- function(skill_dir) {
     }
 
     user_val <- user_cfg$roots[[name]]
-    if (!is.null(user_val) && !is.na(user_val) && nzchar(user_val)) {
-      if (dir.exists(user_val)) {
-        return(list(name = name, path = academic_plots_normalize_dir(user_val), status = "config"))
+    if (!is.null(user_val) && !is.na(user_val)) {
+      user_val <- trimws(user_val)
+      if (nzchar(user_val)) {
+        if (dir.exists(user_val)) {
+          return(list(name = name, path = academic_plots_normalize_dir(user_val), status = "config"))
+        }
+        return(list(name = name, path = NA_character_, status = "config-missing"))
       }
-      return(list(name = name, path = NA_character_, status = "config-missing"))
     }
 
-    example_val <- example_cfg$roots[[name]]
-    if (!is.null(example_val) && !is.na(example_val) && nzchar(example_val) && dir.exists(example_val)) {
-      return(list(name = name, path = academic_plots_normalize_dir(example_val), status = "example"))
-    }
     list(name = name, path = NA_character_, status = "absent")
   })
 }
 
 academic_plots_existing_roots <- function(skill_dir) {
   report <- academic_plots_resolve_roots(skill_dir)
-  present <- Filter(function(row) row$status %in% c("env", "config", "example"), report)
+  present <- Filter(function(row) row$status %in% c("env", "config"), report)
   if (!length(present)) return(character())
   paths <- vapply(present, function(row) row$path, character(1))
   names(paths) <- vapply(present, function(row) row$name, character(1))
@@ -158,7 +157,6 @@ academic_plots_print_root_report <- function(report) {
       row$status,
       env = row$path,
       config = row$path,
-      example = row$path,
       "env-missing" = "skipped because the environment path is not a directory",
       "config-missing" = "skipped because the configured path is not a directory",
       absent = "not configured",

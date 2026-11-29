@@ -37,8 +37,8 @@ Cursor、Claude Code 和 Codex 不会从仓库根目录的任意文件夹自动�
 - 矢量 PDF 或 SVG，再加 300-600 dpi 的 PNG
 - 不要替用户运行 `install.packages()`
 
-两套私人图书示例目录是可选的。本仓库不包含这些书的 `.R` 或数据，也不得再分发。没有配置，或目录不存在时，跳过搜索和打开示例文件，直接用上面的辅助函数和样式指南作图。
+两套私人图书示例目录是可选的。本仓库不包含这些书的 `.R` 或数据，也不得再分发。书库路径留空是正常情况：不搜索、不打开私人示例文件，直接用 `scripts/academic_plot_helpers.R` 和 `references/style-guide.md` 出图。
 
-本机路径用环境变量 `RSCRIPT`、`R_ACADEMIC_PLOTS_JOURNAL`、`R_ACADEMIC_PLOTS_GENERAL`，或一份不提交的 `roots.local.json`。`skills/r-academic-plots/config/roots.example.json` 只是可选模板：里面的解释器或目录只有在本机真实存在时才会用到。`references/source-index.csv` 只保存相对各根目录的路径。根目录有变化时，用 `scripts/build_source_index.R` 重建；缺失的根目录会被跳过。
+`skills/r-academic-plots/config/roots.example.json` 是空白模板，没有解释器路径，也没有书库目录。要填写自己的路径时，把它复制到不提交的 `config/roots.local.json`，或 `%APPDATA%/r-academic-plots/roots.json`，或 `~/.config/r-academic-plots/roots.json`。解释器优先用环境变量 `RSCRIPT`，其次是 `PATH` 上的 `Rscript`，然后才是这份未提交的本地配置；只有解释器文件真实存在时才使用。不要把 `roots.example.json` 本身当成已经配置好的路径。可选书库目录用 `R_ACADEMIC_PLOTS_JOURNAL` 和 `R_ACADEMIC_PLOTS_GENERAL`，或本地配置里的 `roots.journal` 与 `roots.general`。`references/source-index.csv` 只保存相对各根目录的路径。根目录有变化时，用 `scripts/build_source_index.R` 重建；缺失的根目录会被跳过。
 
 热图画廊脚本不默认读取某个盘符上的表。不传 `--input` 时，它使用技能内的合成示例 `examples/heatmap_demo.tsv`。那是示例数字，不是书中的数据。

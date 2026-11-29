@@ -9,12 +9,11 @@ Create the figure, not a tutorial. `scripts/academic_plot_helpers.R` and `refere
 
 ## Find R
 
-Use the first interpreter that can actually run.
+Prefer `RSCRIPT`, then `Rscript` on `PATH`, then `rscript` in an uncommitted local config. Use a configured path only when that interpreter file exists on the machine. Do not use `rscript` from `config/roots.example.json`. That file is a blank template and it always ships with the skill, so the template file existing does not mean an interpreter is installed.
 
 1. If `RSCRIPT` is set, use that command or file when it can be executed. If it is set but cannot be executed, say so and keep looking.
 2. Use `Rscript` when it is on `PATH`.
-3. Use the `rscript` value from the first local config file that exists: the path in `R_ACADEMIC_PLOTS_CONFIG`, then `config/roots.local.json`, then `%APPDATA%/r-academic-plots/roots.json` or `~/.config/r-academic-plots/roots.json`. Use that value only when the interpreter file exists.
-4. Use the `rscript` value in `config/roots.example.json` only when that file exists. The template holds optional workstation examples. A missing file means this step does not apply.
+3. Use the `rscript` value from the first uncommitted local config that exists: the path in `R_ACADEMIC_PLOTS_CONFIG`, then `config/roots.local.json`, then `%APPDATA%/r-academic-plots/roots.json` or `~/.config/r-academic-plots/roots.json`. Use that value only when the interpreter file exists. An empty `rscript` does not count.
 
 On Windows, invoke these skill scripts with `--encoding=UTF-8` when a path may contain non-ASCII characters, including private-library paths. The commands below already include `--encoding=UTF-8`.
 
@@ -26,13 +25,21 @@ Do not assume R is installed. If no interpreter resolves, say that R is missing.
 
 ## Private book roots
 
-`journal` and `general` are optional. Resolve each name in this order and stop at the first source that sets it.
+`journal` and `general` are optional. Leaving them empty is the normal case. The figure still comes from `scripts/academic_plot_helpers.R` and `references/style-guide.md`.
 
-1. `R_ACADEMIC_PLOTS_JOURNAL` and `R_ACADEMIC_PLOTS_GENERAL`. If the variable is set and the path is not an existing directory, skip that root. Do not fall through to a config file or the example template.
-2. A local JSON config, the first file that exists: `R_ACADEMIC_PLOTS_CONFIG`, `config/roots.local.json`, `%APPDATA%/r-academic-plots/roots.json`, `~/.config/r-academic-plots/roots.json`. Read `roots.journal` and `roots.general`. A configured path that is not a directory skips that root and does not fall through.
-3. `config/roots.example.json`, only for a name that is still unset, and only when that directory exists.
+`config/roots.example.json` is a blank template. Copy it to an uncommitted location and fill only paths you have. Do not commit that copy, and do not put machine paths back into the template.
 
-`config/roots.local.json` is machine-local. Do not commit it. Copy the example template and replace the paths:
+- `config/roots.local.json` in this skill
+- the file named by `R_ACADEMIC_PLOTS_CONFIG`
+- `%APPDATA%/r-academic-plots/roots.json`
+- `~/.config/r-academic-plots/roots.json`
+
+Resolve each root in this order. Do not read book roots from `config/roots.example.json`.
+
+1. `R_ACADEMIC_PLOTS_JOURNAL` and `R_ACADEMIC_PLOTS_GENERAL`. If the variable is set and the path is not an existing directory, skip that root. Do not fall through.
+2. The uncommitted local config above. Read `roots.journal` and `roots.general`. An empty string means that root is not configured. A non-empty path that is not a directory skips that root and does not fall through.
+
+The blank template looks like this:
 
 ```json
 {
@@ -106,7 +113,7 @@ Rscript --encoding=UTF-8 scripts/render_heatmap_gallery.R --input=path/to/matrix
 - [references/style-guide.md](references/style-guide.md): typography, palettes, legends, panels, and export rules.
 - [references/chart-catalog.md](references/chart-catalog.md): chart-family routing and representative private source files, relative to an optional root.
 - `references/source-index.csv`: relative inventory of local R examples. Useful without the book files; open a file only when its root exists.
-- `config/roots.example.json`: optional path template. Not the default inventory. Entries apply only when the file or directory exists.
+- `config/roots.example.json`: blank template. Copy it to an uncommitted `config/roots.local.json`, or to the user config path above, and fill your own values. Leaving book paths empty is normal.
 - `scripts/academic_plot_helpers.R`: reusable theme, palettes, heatmap constructor, and exporter.
 - `scripts/skill_config.R`: shared root resolution for the R scripts.
 - `scripts/find_plot_examples.R`: keyword search over `source-index.csv`, with relative paths resolved only for roots that exist.

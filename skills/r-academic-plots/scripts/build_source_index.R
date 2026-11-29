@@ -65,8 +65,8 @@ roots <- academic_plots_existing_roots(skill_dir)
 
 if (!length(roots)) {
   cat("No private source roots are present. Left source-index.csv unchanged.\n")
-  cat("Set R_ACADEMIC_PLOTS_JOURNAL and R_ACADEMIC_PLOTS_GENERAL, or add an uncommitted roots.local.json.\n")
-  cat("config/roots.example.json is an optional template. Its paths are used only when they exist.\n")
+  cat("Empty book paths are normal. Create the figure from scripts/academic_plot_helpers.R and references/style-guide.md.\n")
+  cat("To add roots, set R_ACADEMIC_PLOTS_JOURNAL and R_ACADEMIC_PLOTS_GENERAL, or copy config/roots.example.json to an uncommitted roots.local.json and fill only directories you have.\n")
 } else {
   rows <- list()
   for (source_name in names(roots)) {
