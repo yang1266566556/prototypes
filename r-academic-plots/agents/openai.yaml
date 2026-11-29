@@ -1,0 +1,4 @@
+interface:
+  display_name: "R Academic Plots"
+  short_description: "Create consistent paper-ready R figures"
+  default_prompt: "Use $r-academic-plots to create a clean publication-ready R figure from my data."
