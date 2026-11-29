@@ -1,0 +1,9 @@
+{
+  "optional": true,
+  "purpose": "Config template with optional workstation examples, not source-index.csv and not a default for other machines. Scripts and agents may use rscript or a root only when that file or directory exists. Prefer RSCRIPT, R_ACADEMIC_PLOTS_JOURNAL, R_ACADEMIC_PLOTS_GENERAL, or an uncommitted roots.local.json. Do not commit roots.local.json. Do not redistribute private book libraries.",
+  "rscript": "D:/R/R-4.6.0/bin/Rscript.exe",
+  "roots": {
+    "journal": "D:/R语言/R-learning/R语言学术图表绘制：用ggplot2绘制顶级期刊图表/配套资源",
+    "general": "D:/R语言/R-learning/R语言科研绘图与学术图表绘制从入门到精通配套资源/code/code"
+  }
+}
