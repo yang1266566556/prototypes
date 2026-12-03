@@ -1,0 +1,8 @@
+# pdf-to-notes runtime dependencies.
+# scripts/check_docs.py uses only the Python standard library.
+# scripts/pdf_tools.py needs Pillow for sheet and zoom.
+# Reading a PDF prefers PyMuPDF, then poppler (pdftotext and pdftoppm on PATH),
+# then workbuddy-pdf if that command is on PATH. Poppler and workbuddy-pdf are
+# optional system commands, not pip packages.
+pillow
+pymupdf
