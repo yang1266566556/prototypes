@@ -14,20 +14,9 @@
 | 已有数据，需要统一论文与报告图表 | **R 学术绘图**：选择图型、主题与配色，导出干净版和标注版 | [SKILL.md](skills/r-academic-plots/SKILL.md) · [图形目录](skills/r-academic-plots/references/chart-catalog.md) · [样式指南](skills/r-academic-plots/references/style-guide.md) |
 | 已有 PDF，需要读正文、查图表或整理笔记 | **PDF 阅读与笔记**：探测文字能力；提取正文，或渲染页面与联系表 | [SKILL.md](skills/pdf-to-notes/SKILL.md) · [依赖说明](skills/pdf-to-notes/requirements.txt) |
 
-```mermaid
-flowchart TB
-    A["从手头已有的材料开始"] --> B["原生 ALP 工程"] --> E["结构检查 → IDE 验收"]
-    A --> C["表格或实验数据"] --> F["主题和配色 → 出图与导出"]
-    A --> D["论文或报告 PDF"] --> G["先探测 → 按需提取或渲染"]
-    classDef root fill:#292744,color:#fff,stroke:#7e79ac
-    classDef model fill:#d7f4e7,color:#1a4738,stroke:#5da58c
-    classDef charts fill:#ffe9de,color:#582f21,stroke:#c58366
-    classDef pdf fill:#e9e8fc,color:#342d5a,stroke:#8a80c9
-    class A root
-    class B,E model
-    class C,F charts
-    class D,G pdf
-```
+![三套技能的选用路径](docs/media/skill-workflows.svg)
+
+按手头材料选用原生建模、R 绘图或 PDF 工具。
 
 ## 实际出图预览
 
