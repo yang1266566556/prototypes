@@ -1,12 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290" role="img" aria-labelledby="t d">
-<title id="t">三套技能的选用路径</title><desc id="d">按手头材料选用原生建模、R 绘图或 PDF 工具。</desc>
-<rect x="1" y="1" width="898" height="288" rx="20" fill="#fbfcff" stroke="#dce3ed" stroke-width="2"/>
-<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#695888"/></marker></defs>
-<g fill="none" stroke="#695888" stroke-width="2"><path d="M450 89V119H174V145" marker-end="url(#arr)"/><path d="M450 89V119H450V145" marker-end="url(#arr)"/><path d="M450 89V119H726V145" marker-end="url(#arr)"/></g>
-<g text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif">
-<rect x="190" y="29" width="520" height="60" rx="12" fill="#292744"/><text x="450" y="67" fill="#fff" font-size="24" font-weight="700">从已有材料出发</text>
-<rect x="46" y="146" width="256" height="111" rx="12" fill="#d7f4e7" stroke="#695888" stroke-opacity=".45"/><text x="174" y="181" fill="#292744" font-size="24" font-weight="700">原生 ALP 工程</text><text x="174" y="213" fill="#292744" font-size="18">核对结构与资源</text><text x="174" y="239" fill="#292744" font-size="18">在适配版本的 IDE 中验收</text>
-<rect x="322" y="146" width="256" height="111" rx="12" fill="#ffe9de" stroke="#695888" stroke-opacity=".45"/><text x="450" y="181" fill="#292744" font-size="24" font-weight="700">表格或实验数据</text><text x="450" y="213" fill="#292744" font-size="18">统一图表主题与配色</text><text x="450" y="239" fill="#292744" font-size="18">导出图表和源文件</text>
-<rect x="598" y="146" width="256" height="111" rx="12" fill="#e9e8fc" stroke="#695888" stroke-opacity=".45"/><text x="726" y="181" fill="#292744" font-size="24" font-weight="700">论文或报告 PDF</text><text x="726" y="213" fill="#292744" font-size="18">先探测 PDF</text><text x="726" y="239" fill="#292744" font-size="18">提取文字或渲染页面</text>
-
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="360" viewBox="0 0 700 360" role="img" aria-labelledby="t d">
+  <title id="t">三条工作流：输入、操作、核验</title>
+  <desc id="d">现有 ALP 先查对象和引用，再进 IDE 验收；数值表格按列标准化，导出图表；PDF 先探测文字层，再决定抽取正文或读图。</desc>
+  <rect x="1" y="1" width="698" height="358" rx="14" fill="#F3F6FA" stroke="#BCC7D1" stroke-width="2"/>
+  <g font-family="'Noto Sans CJK SC','Microsoft YaHei','Arial',sans-serif">
+    <g font-size="24" font-weight="700" fill="#333F54"><text x="28" y="47">输入</text><text x="247" y="47">操作</text><text x="485" y="47">下一步</text></g>
+    <g stroke="#C6D0DB"><path d="M27 63h646M27 158h646M27 253h646"/></g>
+    <g fill="#23324A" font-size="25" font-weight="600">
+      <text x="31" y="119">现有 ALP</text><text x="248" y="119">查对象与引用</text><text x="487" y="119">进 IDE 验收</text>
+      <text x="31" y="214">数值表格</text><text x="248" y="214">按列标准化</text><text x="487" y="214">导出图表</text>
+      <text x="31" y="309">PDF 文档</text><text x="248" y="309">探测文字层</text><text x="487" y="309">抽取或读图</text>
+    </g>
+  </g>
+  <g stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M186 110h30l-7-6m7 6-7 6m213-6h30l-7-6m7 6-7 6" stroke="#265B9E"/>
+    <path d="M186 205h30l-7-6m7 6-7 6m213-6h30l-7-6m7 6-7 6" stroke="#16745F"/>
+    <path d="M186 300h30l-7-6m7 6-7 6m213-6h30l-7-6m7 6-7 6" stroke="#675194"/>
+  </g>
+  <path d="M9 86v48" stroke="#659BE4" stroke-linecap="round" stroke-width="4"/><path d="M9 181v48" stroke="#50AE91" stroke-linecap="round" stroke-width="4"/><path d="M9 276v48" stroke="#A18BCC" stroke-linecap="round" stroke-width="4"/>
+</svg>

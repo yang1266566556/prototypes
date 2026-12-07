@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 499 >>
+stream
+0.094 0.114 0.165 rg 0 0 320 235 re f
+0.552 0.902 0.827 rg 19 187 24 4 re f
+BT /F2 9 Tf 0.552 0.902 0.827 rg 1 0 0 1 19 203 Tm (PROTOTYPES   /   FIELD NOTES) Tj ET
+BT /F2 23 Tf 0.95 0.97 0.98 rg 1 0 0 1 19 121 Tm (Read the text layer.) Tj ET
+BT /F1 9 Tf 0.95 0.97 0.98 rg 1 0 0 1 19 89 Tm (These lines are selectable PDF text.) Tj ET
+BT /F1 9 Tf 0.95 0.97 0.98 rg 1 0 0 1 19 74 Tm (The probe should count this page as non-empty.) Tj ET
+BT /F2 13 Tf 0.552 0.902 0.827 rg 1 0 0 1 277 18 Tm (01) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 320 235] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 506 >>
+stream
+0.094 0.114 0.165 rg 0 0 320 235 re f
+0.55 0.73 1 rg 19 187 24 4 re f
+BT /F2 9 Tf 0.55 0.73 1 rg 1 0 0 1 19 203 Tm (PROTOTYPES   /   FIELD NOTES) Tj ET
+BT /F2 23 Tf 0.95 0.97 0.98 rg 1 0 0 1 19 121 Tm (Keep the page number.) Tj ET
+BT /F1 9 Tf 0.95 0.97 0.98 rg 1 0 0 1 19 89 Tm (Extracted notes can keep a link to their source page.) Tj ET
+BT /F1 9 Tf 0.95 0.97 0.98 rg 1 0 0 1 19 74 Tm (Try the text and render commands on this same sample.) Tj ET
+BT /F2 13 Tf 0.55 0.73 1 rg 1 0 0 1 277 18 Tm (02) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 320 235] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 180 >>
+stream
+0.094 0.114 0.165 rg 0 0 320 235 re f
+0.552 0.902 0.827 rg 27 40 47 18 re f
+0.55 0.73 1 rg 85 59 47 39 re f
+0.74 0.65 0.98 rg 143 78 47 60 re f
+0.95 0.97 0.98 rg 201 97 47 81 re f
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 320 235] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000198 00000 n 
+0000000273 00000 n 
+0000000822 00000 n 
+0000000958 00000 n 
+0000001514 00000 n 
+0000001650 00000 n 
+0000001880 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+2017
+%%EOF
