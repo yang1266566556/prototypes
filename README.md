@@ -1,34 +1,36 @@
-# Prototypes · 工作流技能手册
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/media/native-toolkit-mobile.svg">
+  <img src="docs/media/native-toolkit.svg" width="1040" alt="Prototypes：ALP 原生模型、TSV 数据表和 PDF 页面各有自己的工具入口；顶层色阵取自内置合成示例。">
+</picture>
 
-![Prototypes 技能手册：建模、绘图、文档三套独立工作流](docs/media/skills-overview.svg)
+# Agent 工作流工具箱
 
-拿到一个 AnyLogic 工程，怎样区分「文件没报错」和「模型真能运行」？读一份 PDF，怎样避免把没有文字层的页面误当成空白？这里收录了三套可独立使用的 Agent Skills。每套都有操作说明、可直接运行的脚本，以及判断结果是否可信的方法。**按手头材料选一套即可，三者不是串行流水线。**
+手头有一个 AnyLogic 模型、一张数据表，还是一份 PDF？这里的三套 Skill 都以**明确的输入、可检查的输出**为单位。它们互不依赖：只取你需要的一套，不必搭建整条流水线。
 
-[按任务选工具](#按任务选工具) · [试读示例 PDF](#试读示例-pdf) · [复现热图](#复现热图) · [安装与验证](#安装与验证)
+[选工具](#工具索引)　/　[复现一张热图](#复现热图)　/　[试读三页示例](#试读示例-pdf)　/　[安装与验证](#安装与验证)
 
-## 按任务选工具
+## 工具索引
 
-**01 / 检查原生模型** · [anylogic-native-modeling](skills/anylogic-native-modeling/SKILL.md)<br>
-检查现有 `.alp` 的道路、车道引用和资源路径；迁移工程前，先取得对象清单，再用同版本 AnyLogic 打开、构建、运行。脚本不会生成模型，也不能代替 IDE 验收。[检查器的能力边界](skills/anylogic-native-modeling/references/codex-tool-boundaries.md)
+### 01　原生模型检查
 
-**02 / 从数据得到论文图** · [r-academic-plots](skills/r-academic-plots/SKILL.md)<br>
-把表格映射为图形，选择配色与主题，导出保留坐标和图例的净图，以及带解读文字的说明图。内置合成数据可直接试画，不依赖私人图书或数据目录。[图型目录](skills/r-academic-plots/references/chart-catalog.md) · [样式约定](skills/r-academic-plots/references/style-guide.md)
+<table><tr>
+<td width="38%" valign="middle"><a href="skills/anylogic-native-modeling/SKILL.md"><img src="docs/media/native-tool-1.svg" alt="ALP 静态检查不等于 AnyLogic 运行验收" width="450"></a></td>
+<td valign="middle"><strong>从一个可编辑的 <code>.alp</code> 开始</strong><p>列出模型对象，检查引用和资源路径。脚本的输出是静态证据，不是仿真结果；迁移后仍需用同版 AnyLogic 打开、构建、运行。</p><a href="skills/anylogic-native-modeling/SKILL.md"><strong>打开 Skill</strong></a> · <a href="skills/anylogic-native-modeling/references/codex-tool-boundaries.md">检查器边界</a></td>
+</tr></table>
 
-**03 / 把 PDF 读成可回查的笔记** · [pdf-to-notes](skills/pdf-to-notes/SKILL.md)<br>
-先按页探测文字层。能抽取就保留页码和正文；遇到图表或没有文字层的页面，转而渲染原页，必要时制作联系表或局部放大图。渲染不是 OCR。[后端与限制](skills/pdf-to-notes/references/pitfalls.md)
+### 02　科研绘图
 
-![三条独立工作流：ALP 检查后进 IDE 验收；表格按列标准化后出图；PDF 探测文字层后抽取或读图。](docs/media/skill-workflows.svg)
+<table><tr>
+<td width="38%" valign="middle"><a href="skills/r-academic-plots/SKILL.md"><img src="docs/media/native-tool-2.svg" alt="真实合成 TSV 的六行五列热图" width="450"></a></td>
+<td valign="middle"><strong>把一张表变成能复核的图</strong><p>给同一份合成 TSV 做列标准化，再比较配色与主题。保留干净的出图和带说明的图，两者使用相同数据。</p><a href="skills/r-academic-plots/SKILL.md"><strong>打开 Skill</strong></a> · <a href="skills/r-academic-plots/references/chart-catalog.md">图型目录</a></td>
+</tr></table>
 
-## 试读示例 PDF
+### 03　逐页文档提取
 
-[打开三页示例](docs/media/field-notes.pdf)。前两页有可选中的英文文字，第三页只有色块：画面不是空白，只是没有文字可抽取。下面两个命令从**仓库根目录**运行；PDF 后端首次使用时，可按 [requirements.txt](skills/pdf-to-notes/requirements.txt) 安装依赖。
-
-```sh
-python skills/pdf-to-notes/scripts/pdf_tools.py probe docs/media/field-notes.pdf
-python skills/pdf-to-notes/scripts/pdf_tools.py text docs/media/field-notes.pdf output/text
-```
-
-预期：探测到 **3 页，其中 1 页没有可抽取文字**。`output/text/all.md` 汇总逐页正文，原页仍是图形含义的判断依据。示例是专为本手册生成的 PDF，不取自任何用户报告。[示例生成源文件](docs/visual-sources/make_field_notes.py)
+<table><tr>
+<td width="38%" valign="middle"><a href="skills/pdf-to-notes/SKILL.md"><img src="docs/media/native-tool-3.svg" alt="三页说明图，两页有文字层，第三页为图形" width="450"></a></td>
+<td valign="middle"><strong>区分「没有文字层」与「没有内容」</strong><p>先探测 PDF 文字层，再提取正文或查看页面图像。三页示例的第三页有图形却无可提取文字；渲染不是 OCR。</p><a href="skills/pdf-to-notes/SKILL.md"><strong>打开 Skill</strong></a> · <a href="skills/pdf-to-notes/references/pitfalls.md">读取限制</a></td>
+</tr></table>
 
 ## 复现热图
 
@@ -41,6 +43,19 @@ Rscript --vanilla skills/r-academic-plots/scripts/render_heatmap_gallery.R --out
 ```
 
 需要 R、`ggplot2`、`readr`、`tidyr`、`dplyr`；另装 `patchwork` 才会生成四图拼版。脚本输出四套配色的 `-clean` / `-annotated` PNG 与 PDF。[绘图脚本](skills/r-academic-plots/scripts/render_heatmap_gallery.R) · [主题与热图函数](skills/r-academic-plots/scripts/academic_plot_helpers.R)
+
+
+## 试读示例 PDF
+
+[打开三页示例](docs/media/field-notes.pdf)。前两页有可选中的英文文字，第三页只有色块：画面不是空白，只是没有文字可抽取。下面两个命令从**仓库根目录**运行；PDF 后端首次使用时，可按 [requirements.txt](skills/pdf-to-notes/requirements.txt) 安装依赖。
+
+```sh
+python skills/pdf-to-notes/scripts/pdf_tools.py probe docs/media/field-notes.pdf
+python skills/pdf-to-notes/scripts/pdf_tools.py text docs/media/field-notes.pdf output/text
+```
+
+预期：探测到 **3 页，其中 1 页没有可抽取文字**。`output/text/all.md` 汇总逐页正文，原页仍是图形含义的判断依据。示例是专为本手册生成的 PDF，不取自任何用户报告。[示例生成源文件](docs/visual-sources/make_field_notes.py)
+
 
 ## 安装与验证
 
@@ -62,3 +77,11 @@ gh skill install yang1266566556/prototypes r-academic-plots --agent cursor --sco
 Claude Code 可使用 `--agent claude-code --scope user`。技能目录自包含，不代表第三方运行时或软件许可证已随包安装。
 
 **目录与维护状态**：[`skills/`](skills/) 是三套实现，[`docs/`](docs/) 是安装说明和公开示例。AnyLogic [交接记录](skills/anylogic-native-modeling/CHANGELOG.md)区分静态检查和已运行案例；PDF 的后端与 R 的可选包取决于本机环境。仓库不分发私人书库或原始课程报告；仓库根目录目前未附项目许可证。
+
+
+<details>
+<summary>封面和工具图版如何生成？</summary>
+
+封面上层与第二个工具的紫蓝色矩阵，取自同一份公开的 6 × 5 合成数据。按列计算样本标准分后重新配色，用于展示数据结构，不是新增实验；下方 Cassatt 图保留原始 R 输出。其余两层是工具职责示意，不是 AnyLogic 或 PDF 阅读器截图。[图版生成源码](docs/visual-sources/native-toolkit.py)
+
+</details>
